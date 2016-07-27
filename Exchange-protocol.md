@@ -5,7 +5,7 @@
 * All messages **MUST** be sent after the websocket connection has been established
 * All messages keys **MUST** be in lower-case
 
-### `join_queue`
+## `join_queue`
 
 The `join_queue` command is used by the client to join a specific game queue.
 
@@ -21,7 +21,7 @@ Exemple:
 		"queue": "bomberman"
 	}
 
-### `event`
+## `event`
 
 The `event` command is used by the client to fire an event into a game.
 
@@ -29,9 +29,10 @@ The `event` command is used by the client to fire an event into a game.
 	* `event`: (_strint_) the function this event will call
 	* `args`: (_array_) the list of positionnal arguments used along the function call
 	* `kwargs`: (_object_) the mapping of named arguments used along the function call
-* The `event` must be one of the events given by `game.get_events()` ("die", "move", "stop", "plant" or "fuse" for Bomberman)
+* The `event` must be one of the events given by `game.get_events()`, please refer to your game wiki to get those values
 * The `args` value may be an empty array
 * The `kwargs` value may be an empty object
+* 
 
 Exemple:
 
@@ -42,7 +43,7 @@ Exemple:
 		"kwargs": {"direction": "N"}
 	}
 
-### `startup_status`
+## `startup_status`
 
 The `startup_status` is used by the server to give information related to a game startup
 
@@ -69,7 +70,7 @@ Exemple:
 		}
 	}
 
-### `status`
+## `status`
 
 The `status` command is used by the server to give information related to a game tick
 
