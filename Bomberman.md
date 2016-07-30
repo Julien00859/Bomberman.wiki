@@ -65,3 +65,72 @@ Exemple:
         }
       }
     }
+
+## `status`
+
+The `status` command is used by the server to give information related to a game tick. It contains only values that have been updated since the last tick and may be not sent if nothing happened.
+
+* The `status` commande have the following structure:
+  * `status`: (_object_) the mapping containing all informations
+    * `didsmthhappen`: (_boolean_) weither some thing happened since last tick.
+    * `tickno`: (_number_) the tick number
+    * `entities`: (_object_) a mapping containing all information about the entities
+      * `<entity unique id>`: (_object_)
+        * `name`: (_string_) the entity's name
+        * `isalive`: (_boolean_) weither the entity is alive or not
+        * `position`: (_array[number]_) the position `[x, y]`
+        * `ismoving`: (_boolean_) weither the entity is moving or not
+    * `explosions`: (_object_) a mapping containing all the explosions
+      * `<entity_unique_id>`: (_object_)
+        * `name`: (_string_) the entity's name
+        * `position`: (_array[number]_) the explosion position
+        * `radius`: (_number_) the explosions deflagratation radius
+    * `map`: (_object_) a mapping of ceil
+      * `"[<x>, <y>]"`: (_string_) the new ceil overridding the previous one
+    * `winner`: (_string_ or _null_) the player id who won the game
+* A message with `didsmthhappen` on `false` should never be sent to the client
+* An `entity unique id` can be weither the value given by python's `id()` function or the player id given by the web server, please check the `entity.name` to ensure weither it's a player or another entity
+* The `entity.name` is the name of the class of the entity instance, it can be one of the following values:
+  * `<Player>`
+  * `<Bomb>`
+  * `<Mine>`
+* The `explosion.radius` is the radius of the deflagration, a value of 2 means both `[x, y]`, `[x+1, y]`, `[x+2, y]`, `[x-1, y]`, `[x-2, y]`, `[x, y+1]`, `[x, y+2]`, `[x, y-1]`, `[x, y-2]` (where x and y are given by `explosion.position`) will be part of the explosion
+* The `map` keys are in fact arrays but javascript (and so JSON) doesn't allow array to be objects keys. So the key is an array encoded into JSON (and so a string) and must be decoded to get the new ceil position
+* The `winner` key should only be used when the game is over, its value can weither be the id of the winner player or null if nobody won
+
+Exemple:
+
+    {
+      "cmd": "status",
+      "status": {
+        "didsmthhappen": true,
+        "entities": {
+          "1": {
+            "name": "<Player>",
+            "isalive": true,
+            "position": [18.12, 2.96],
+            "ismoving": true
+          }
+          "2": {
+            "name": "<Player>",
+            "isalive": false,
+            "position": [5.55, 9.4],
+            "ismoving": false
+          },
+          "69709216": {
+            "name": "<Bomb>",
+            "isalive": true,
+            "position": [18.5, 2.5],
+            "ismoving": false
+          }
+        },
+        "explosion": {
+          "69839728": {
+            "name": "<Mine>",
+            "position": [7.5, 9.5],
+            "radius": 3
+          }
+        },
+        "winner": "1"
+      }
+    }
