@@ -149,18 +149,18 @@ The values given by the server side `get_events()` function are:
 
 # Game configuration
 
-A template is available [here](https://github.com/Julien00859/Bomberman/blob/master/settings/game_settings.py)
+A template with default values is available [here](https://github.com/Julien00859/Bomberman/blob/master/settings/game_settings.py)
 
 ### Game
 
-* `GAME_TICKS_PER_SECOND`: (_int_) Number of time the `main()` function is called by second
-* `GAME_OFFSET_PER_POSITION`: (_int_) Number of sub-ceil per ceil, only used to render the player on the map
+* `GAME_TICKS_PER_SECOND`: (_int_) Number of time the `main()` function is called by second. Default: 20
+* `GAME_OFFSET_PER_POSITION`: (_int_) Number of sub-ceil per ceil, only used to render the player on the map.
 
 ### Players
 
-* `PLAYER_BOMB`: (_int_) Number of bomb(s) players start with
-* `PLAYER_POWER`: (_int_) Radius of players bomb at game start
-* `PLAYER_SPEED`: (_int_) Speed of players at game start
+* `PLAYER_BOMB`: (_int_) Number of bomb(s) players start with.
+* `PLAYER_POWER`: (_int_) Radius of players bomb at game start.
+* `PLAYER_SPEED`: (_int_) Speed of players at game start.
 * `PLAYER_START_WITH_MINE`: (_bool_) Weither players start with mines or not
 * `PLAYER_START_WITH_HAMMER`: (_bool_) Weither players start with the hammer or not
 
@@ -181,6 +181,10 @@ A template is available [here](https://github.com/Julien00859/Bomberman/blob/mas
 * `MAP_POWERUP_POWER`: (_string_) Characted used to define the powerup to increase the bomb radius
 * `MAP_POWERUP_SPEED`: (_string_) Characted used to define the powerup to increase the movement speed
 * `MAP_POWERUP_HAMMER`: (_string_) Characted used to define the powerup to get the hammer
+
+### Map ratio
+* `MAP_BRICK_TO_VOID_RATIO`: (_float_) The chance (0=never, 1=always) to change a `MAP_BRICK` into a `MAP_VOID` during the map initialization
+* `MAP_BRICK_TO_POWERUP_RATIO`: (_float_) The chance (0=never, 1=always) to change a `MAP_BRICK` into a powerup when the brick is blown up by a bomb/mine
 
 ### Powerups
 
