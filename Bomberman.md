@@ -1,33 +1,17 @@
 # Specific Exchanged Messages
 
-## `startup_status`
+## `[startup_status](#startup_status)`
 
 The `startup_status` is used by the server to give information related to a game startup, it gives the position and the direction of all players and the map in a text format
 
 * The `startup_status` has the following structure:
   * `startup_status`: (_object_)
-    * `map`: (_array[2d:string]_) array 2 dimension of character for each ceil
+    * `map`: (_array[2d:string]_) array 2 dimension of character for each [ceil](#Map)
     * `players`: (_object_) the mapping that contains all the players's info
       * `<player_id>`: (_object_) a mapping that contains this player's position and direction
         * `position`: (_array[number]_) the player position `[x, y]`
-        * `direction`: (_string_) the player direction.
+        * `direction`: (_string_) the player looking [direction](Bomberman#directions).
 * Each ceil in the map is accessible by `map[x][y]` with an origin top right (instead of bottom right) that mean y=0 is the topest line o the map and y=n (where n is the total number of lines) is the lowest line.
-* Each ceil is a character, please refer to your game configuration to get the availables values. By default they are:
-  * "#": Unbreakable wall
-  * "&": Breakable wall
-  * " ": Void (nothing)
-  * "*": Bomb
-  * "+": Mine
-  * "B": Powerup, get a new bomb
-  * "M": Powerup, replace bombs with mines
-  * "P": Powerup, get additionnal bomb power
-  * "S": Powerup, increase movement speed
-  * "H": Powerup, get a hammer that punch bombs
-* Each direction is a string, please refer to your game configuration to get the availables values. By default they are:
-  * "N": North
-  * "E": East
-  * "S": South
-  * "W": West
 
 Exemple:
 
@@ -66,7 +50,7 @@ Exemple:
       }
     }
 
-## `status`
+## `[status](Exchange-protocol#status]`
 
 The `status` command is used by the server to give information related to a game tick. It contains only values that have been updated since the last tick and may be not sent if nothing happened.
 
@@ -79,6 +63,7 @@ The `status` command is used by the server to give information related to a game
         * `name`: (_string_) the entity's name
         * `isalive`: (_boolean_) weither the entity is alive or not
         * `position`: (_array[number]_) the position `[x, y]`
+        * `direction`: (_string_) the [direction](#directions) the entity is looking
         * `ismoving`: (_boolean_) weither the entity is moving or not
     * `explosions`: (_object_) a mapping containing all the explosions
       * `<entity_unique_id>`: (_object_)
@@ -135,14 +120,14 @@ Exemple:
       }
     }
 
-## `event`
+## `[event](Exchange-protocol#event)`
 
-Please refer to the [event commmand](https://github.com/Julien00859/Bomberman/wiki/Exchange-protocol#event).
+Please refer to the [event commmand](Exchange-protocol#event).
 
 The values given by the server side `get_events()` function are:
 * `die`: kill the player
 * `move`: start moving toward the given direction
-  * `direction`: the direction
+  * `direction`: the [direction](#directions)
 * `stop`: stop moving
 * `plant`: pose a bomb or a mine
 * `fuse`: exploses a mine (First mine planted, first mine exploded)
