@@ -94,18 +94,21 @@ Exemple:
             "name": "<Player>",
             "isalive": true,
             "position": [18.12, 2.96],
+            "direction": "E",
             "ismoving": true
           }
           "2": {
             "name": "<Player>",
             "isalive": false,
             "position": [5.55, 9.4],
+            "direction": "N",
             "ismoving": false
           },
           "69709216": {
             "name": "<Bomb>",
             "isalive": true,
             "position": [18.5, 2.5],
+            "direction": "S",
             "ismoving": false
           }
         },
@@ -136,14 +139,14 @@ A template with default values is available [here](https://github.com/Julien0085
 
 ### Game
 
-* `GAME_TICKS_PER_SECOND`: (_int_) Number of time the `main()` function is called by second. Default: 20
-* `GAME_OFFSET_PER_POSITION`: (_int_) Number of sub-ceil per ceil, only used to render the player on the map.
+* `GAME_TICKS_PER_SECOND`: (_int_) Number of time the `main()` function is called by second
+* `GAME_OFFSET_PER_POSITION`: (_int_) Number of sub-ceil per ceil, only used to render the player on the map
 
 ### Players
 
-* `PLAYER_BOMB`: (_int_) Number of bomb(s) players start with.
-* `PLAYER_POWER`: (_int_) Radius of players bomb at game start.
-* `PLAYER_SPEED`: (_int_) Speed of players at game start.
+* `PLAYER_BOMB`: (_int_) Number of bomb(s) players start with
+* `PLAYER_POWER`: (_int_) Radius of players bomb at game start
+* `PLAYER_SPEED`: (_int_) Speed of players at game start
 * `PLAYER_START_WITH_MINE`: (_bool_) Weither players start with mines or not
 * `PLAYER_START_WITH_HAMMER`: (_bool_) Weither players start with the hammer or not
 
