@@ -12,7 +12,7 @@ The `join_queue` command is used by the client to join a specific game queue.
 * The `join_queue` command has the following structure:
 	* `queue`: (_string_) the queue the user wants join
 
-* The `queue` value must be one of the keys from the `GAMES` dictionnary in `/settings/server_settings.py`
+* The `queue` value must be one of the keys from the `GAMES` dictionnary in `/settings/server_settings.py`. (See [wiki](Server-settings#game-manager))
 
 Exemple:
 
@@ -36,7 +36,6 @@ Exemple:
 	{
 		"cmd": "event",
 		"event": "move",
-		"args": [],
 		"kwargs": {"direction": "N"}
 	}
 
