@@ -146,3 +146,46 @@ The values given by the server side `get_events()` function are:
 * `stop`: stop moving
 * `plant`: pose a bomb or a mine
 * `fuse`: exploses a mine (First mine planted, first mine exploded)
+
+# Game configuration
+
+A template is available [here](https://github.com/Julien00859/Bomberman/blob/master/settings/game_settings.py)
+
+### Game
+
+* `GAME_TICKS_PER_SECOND`: (_int_) Number of time the `main()` function is called by second
+* `GAME_OFFSET_PER_POSITION`: (_int_) Number of sub-ceil per ceil, only used to render the player on the map
+
+### Players
+
+* `PLAYER_BOMB`: (_int_) Number of bomb(s) players start with
+* `PLAYER_POWER`: (_int_) Radius of players bomb at game start
+* `PLAYER_SPEED`: (_int_) Speed of players at game start
+* `PLAYER_START_WITH_MINE`: (_bool_) Weither players start with mines or not
+* `PLAYER_START_WITH_HAMMER`: (_bool_) Weither players start with the hammer or not
+
+### Bombs
+
+* `BOMB_FUSE_TIME`: (_int_) Bombs countdown for self-explosion, value given in game tick
+* `BOMB_SPEED`: (_int_) If a bomb is punched, its movement speed
+
+### Map
+
+* `MAP_VOID`: (_string_) Character used to define nothing, the void
+* `MAP_WALL`: (_string_) Character used to define an unbreakable wall
+* `MAP_BOMB`: (_string_) Characted used to define a bomb
+* `MAP_MINE`: (_string_) Characted used to define a mine
+* `MAP_BRICK`: (_string_) Characted used to define a breakable wall
+* `MAP_POWERUP_BOMB`: (_string_) Characted used to define the powerup to get an additionnal bomb
+* `MAP_POWERUP_MINE`: (_string_) Characted used to define the powerup to plant mines instead of bombs
+* `MAP_POWERUP_POWER`: (_string_) Characted used to define the powerup to increase the bomb radius
+* `MAP_POWERUP_SPEED`: (_string_) Characted used to define the powerup to increase the movement speed
+* `MAP_POWERUP_HAMMER`: (_string_) Characted used to define the powerup to get the hammer
+
+### Powerups
+
+* `POWERUPS`: (_list_) The list of available powerups along they drop chance (the higher the drop chance is, the higher the chance to have this powerup is)
+
+### Directions
+
+* `VECTORS`: (_dict_) The direction along the vector internaly used. Please do not modify this option. The keys are "N" for North, "E" for "East", "S" for South, "W" for "West"
