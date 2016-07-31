@@ -134,3 +134,15 @@ Exemple:
         "winner": "1"
       }
     }
+
+## `event`
+
+Please refer to the [event commmand](https://github.com/Julien00859/Bomberman/wiki/Exchange-protocol#event).
+
+The values given by the server side `get_events()` function are:
+* `die`: kill the player
+* `move`: start moving toward the given direction
+  * `direction`: the direction
+* `stop`: stop moving
+* `plant`: pose a bomb or a mine
+* `fuse`: exploses a mine (First mine planted, first mine exploded)
