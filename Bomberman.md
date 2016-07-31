@@ -1,12 +1,12 @@
 # Specific Exchanged Messages
 
-## `[startup_status](#startup_status)`
+## [`startup_status`](Exchange-protocol#startup_status)
 
 The `startup_status` is used by the server to give information related to a game startup, it gives the position and the direction of all players and the map in a text format
 
 * The `startup_status` has the following structure:
   * `startup_status`: (_object_)
-    * `map`: (_array[2d:string]_) array 2 dimension of character for each [ceil](#Map)
+    * `map`: (_array[2d:string]_) array 2 dimension of character for each [ceil](#map)
     * `players`: (_object_) the mapping that contains all the players's info
       * `<player_id>`: (_object_) a mapping that contains this player's position and direction
         * `position`: (_array[number]_) the player position `[x, y]`
@@ -50,7 +50,7 @@ Exemple:
       }
     }
 
-## `[status](Exchange-protocol#status]`
+## [`status`](Exchange-protocol#status]
 
 The `status` command is used by the server to give information related to a game tick. It contains only values that have been updated since the last tick and may be not sent if nothing happened.
 
@@ -120,9 +120,7 @@ Exemple:
       }
     }
 
-## `[event](Exchange-protocol#event)`
-
-Please refer to the [event commmand](Exchange-protocol#event).
+## [`event`](Exchange-protocol#event)
 
 The values given by the server side `get_events()` function are:
 * `die`: kill the player
