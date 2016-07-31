@@ -32,7 +32,6 @@ The `event` command is used by the client to fire an event into a game.
 * The `event` must be one of the events given by `game.get_events()`, please refer to your game wiki to get those values
 * The `args` value may be an empty array
 * The `kwargs` value may be an empty object
-* 
 
 Exemple:
 
@@ -51,25 +50,6 @@ The `startup_status` is used by the server to give information related to a game
 	* `startup_status`: (_object_) the mapping containing all informations related to a game startup
 * As the each game may give a different `startup_status` mapping there is no extra rules about it, please refer to your game wiki to get additionnal details
 
-Exemple:
-
-	{
-		"cmd": "starup_status",
-		"startup_status": {
-			"map": "<to long to be on the wiki>",
-			"positions": {
-				"1": [
-					[1.5, 1.5],
-					"S"
-				],
-				"2": [
-					[1.5, 17.5],
-					"S"
-				]
-			}
-		}
-	}
-
 ## `status`
 
 The `status` command is used by the server to give information related to a game tick
@@ -77,14 +57,3 @@ The `status` command is used by the server to give information related to a game
 * The `status` command has the following structure:
 	* `status`: (_object_) the mapping containing all informations related to a game tick
 * As the each game may give differents `status` mapping there is no extra rules about it, please refer to your game wiki to get additionnal details
-
-Exemple:
-
-	{
-		"cmd": "status",
-		"status": {
-			"didsmthhappen": "true",
-			"gameover": "true",
-			"winner": "1"
-		}
-	}
