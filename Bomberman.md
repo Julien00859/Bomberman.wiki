@@ -2,18 +2,18 @@
 
 ## [`startup_status`](Exchange-protocol#startup_status)
 
-The `startup_status` is used by the server to give information related to a game startup, it gives the position and the direction of all players and the map in a text format
+Used by the server to give information related to a game start-up, it gives the position and the direction of all players and the map.
 
-* The `startup_status` has the following structure:
+* Structure:
   * `startup_status`: (_object_)
-    * `map`: (_array[2d:string]_) array 2 dimension of character for each [ceil](#map)
-    * `players`: (_object_) the mapping that contains all the players's info
+    * `map`: (_array[2d:string]_) array 2 dimension of character for each [cell](#map)
+    * `players`: (_object_) the mapping that contains all the players info
       * `<player_id>`: (_object_) a mapping that contains this player's position and direction
-        * `position`: (_array[number]_) the player position `[x, y]`
-        * `direction`: (_string_) the player looking [direction](Bomberman#directions).
-* Each ceil in the map is accessible by `map[x][y]` with an origin top right (instead of bottom right) that mean y=0 is the topest line o the map and y=n (where n is the total number of lines) is the lowest line.
+        * `position`: (_array_) the player position `[x, y]`
+        * `direction`: (_string_) the [direction](Bomberman#directions) the player is looking at
+* Each cell in the map is accessible by `map[x][y]` with an origin top right (instead of bottom right) that mean y=0 is the topest line of the map and y=n (where n is the total number of lines) is the lowest line.
 
-Exemple:
+Example:
 
     {
       "cmd": "startup_status",
@@ -52,38 +52,38 @@ Exemple:
 
 ## [`status`](Exchange-protocol#status]
 
-The `status` command is used by the server to give information related to a game tick. It contains only values that have been updated since the last tick and may be not sent if nothing happened.
+The `status` command is used by the server to give information related to a game tick. It only contains the value that were updated since the last tick
 
-* The `status` commande have the following structure:
+* Structure:
   * `status`: (_object_) the mapping containing all informations
-    * `didsmthhappen`: (_boolean_) weither some thing happened since last tick.
+    * `didsmthhappen`: (_boolean_) whether something happened since last tick.
     * `tickno`: (_number_) the tick number
     * `entities`: (_object_) a mapping containing all information about the entities
       * `<entity unique id>`: (_object_)
         * `name`: (_string_) the entity's name
-        * `isalive`: (_boolean_) weither the entity is alive or not
-        * `position`: (_array[number]_) the position `[x, y]`
-        * `direction`: (_string_) the [direction](#directions) the entity is looking
-        * `ismoving`: (_boolean_) weither the entity is moving or not
+        * `isalive`: (_boolean_) whether the entity is alive or not
+        * `position`: (_array_) the position `[x, y]`
+        * `direction`: (_string_) the [direction](#directions) the entity is looking at
+        * `ismoving`: (_boolean_) whether the entity is moving or not
     * `explosions`: (_object_) a mapping containing all the explosions
       * `<entity_unique_id>`: (_object_)
         * `name`: (_string_) the entity's name
-        * `position`: (_array[number]_) the explosion position
-        * `radius`: (_number_) the explosions deflagratation radius
-    * `map`: (_object_) a mapping of ceil
-      * `"[<x>, <y>]"`: (_string_) the new ceil overridding the previous one
+        * `position`: (_array[number]_) the position of the explosion `[x, y]`
+        * `radius`: (_number_) the radius of the explosions blast
+    * `map`: (_object_) a mapping of cell
+      * `"[<x>, <y>]"`: (_string_) the new cell overriding the previous one
     * `winner`: (_string_ or _null_) the player id who won the game
-* A message with `didsmthhappen` on `false` should never be sent to the client
-* An `entity unique id` can be weither the value given by python's `id()` function or the player id given by the web server, please check the `entity.name` to ensure weither it's a player or another entity
+* A message with `didsmthhappen` on `false` is never sent to the client
+* An `entity unique id` can be whether the value given by python's `id()` function or the player id given by the web server, please check the `entity.name` to ensure whether it's a player or another entity
 * The `entity.name` is the name of the class of the entity instance, it can be one of the following values:
   * `<Player>`
   * `<Bomb>`
   * `<Mine>`
-* The `explosion.radius` is the radius of the deflagration, a value of 2 means both `[x, y]`, `[x+1, y]`, `[x+2, y]`, `[x-1, y]`, `[x-2, y]`, `[x, y+1]`, `[x, y+2]`, `[x, y-1]`, `[x, y-2]` (where x and y are given by `explosion.position`) will be part of the explosion
-* The `map` keys are in fact arrays but javascript (and so JSON) doesn't allow array to be objects keys. So the key is an array encoded into JSON (and so a string) and must be decoded to get the new ceil position
-* The `winner` key should only be used when the game is over, its value can weither be the id of the winner player or null if nobody won
+* The `explosion.radius` is the radius of the blast. The value `n` means that the range from `[x-n; y]` to `[x+n; y]` and `[x; y-n]` to `[x; y+n]` are part of the blast.
+* The `map` key is an array encoded to JSON, to get the position, decode the key.
+* The `winner` key is only used when the game is over, its value can whether be the id of the winner player or null if nobody won
 
-Exemple:
+Example:
 
     {
       "cmd": "status",
@@ -125,13 +125,15 @@ Exemple:
 
 ## [`event`](Exchange-protocol#event)
 
+Refet to [Exchange-Protovol#event](Exchange-protocol#event) to get the command info.
+
 The values given by the server side `get_events()` function are:
 * `die`: kill the player
 * `move`: start moving toward the given direction
   * `direction`: the [direction](#directions)
 * `stop`: stop moving
 * `plant`: pose a bomb or a mine
-* `fuse`: exploses a mine (First mine planted, first mine exploded)
+* `fuse`: explodes a mine (First mine planted, first mine exploded)
 
 # Game configuration
 
@@ -139,34 +141,34 @@ A template with default values is available [here](https://github.com/Julien0085
 
 ### Game
 
-* `GAME_TICKS_PER_SECOND`: (_int_) Number of time the `main()` function is called by second
-* `GAME_OFFSET_PER_POSITION`: (_int_) Number of sub-ceil per ceil, only used to render the player on the map
+* `GAME_TICKS_PER_SECOND`: (_int_) Frequency by second the `main()` function is called.
+* `GAME_OFFSET_PER_POSITION`: (_int_) Number of sub-cell per cell, only used to render the player on the map
 
 ### Players
 
 * `PLAYER_BOMB`: (_int_) Number of bomb(s) players start with
 * `PLAYER_POWER`: (_int_) Radius of players bomb at game start
 * `PLAYER_SPEED`: (_int_) Speed of players at game start
-* `PLAYER_START_WITH_MINE`: (_bool_) Weither players start with mines or not
-* `PLAYER_START_WITH_HAMMER`: (_bool_) Weither players start with the hammer or not
+* `PLAYER_START_WITH_MINE`: (_bool_) Whether players start with mines or not
+* `PLAYER_START_WITH_HAMMER`: (_bool_) Whether players start with the hammer or not
 
 ### Bombs
 
 * `BOMB_FUSE_TIME`: (_int_) Bombs countdown for self-explosion, value given in game tick
-* `BOMB_SPEED`: (_int_) If a bomb is punched, its movement speed
+* `BOMB_SPEED`: (_int_) Bomb speed when punched
 
 ### Map
 
-* `MAP_VOID`: (_string_) Character used to define nothing, the void
-* `MAP_WALL`: (_string_) Character used to define an unbreakable wall
-* `MAP_BOMB`: (_string_) Characted used to define a bomb
-* `MAP_MINE`: (_string_) Characted used to define a mine
-* `MAP_BRICK`: (_string_) Characted used to define a breakable wall
-* `MAP_POWERUP_BOMB`: (_string_) Characted used to define the powerup to get an additionnal bomb
-* `MAP_POWERUP_MINE`: (_string_) Characted used to define the powerup to plant mines instead of bombs
-* `MAP_POWERUP_POWER`: (_string_) Characted used to define the powerup to increase the bomb radius
-* `MAP_POWERUP_SPEED`: (_string_) Characted used to define the powerup to increase the movement speed
-* `MAP_POWERUP_HAMMER`: (_string_) Characted used to define the powerup to get the hammer
+* `MAP_VOID`: (_string_) The character that define nothing, the void
+* `MAP_WALL`: (_string_) // define an unbreakable wall
+* `MAP_BOMB`: (_string_) // define a bomb
+* `MAP_MINE`: (_string_) // define a mine
+* `MAP_BRICK`: (_string_) // define a breakable wall
+* `MAP_POWERUP_BOMB`: (_string_) // define the powerup which get an additional bomb
+* `MAP_POWERUP_MINE`: (_string_) // define the powerup needed to plant mines instead of bombs
+* `MAP_POWERUP_POWER`: (_string_) // define the powerup which increase the bomb radius
+* `MAP_POWERUP_SPEED`: (_string_) // define the powerup which increase the movement speed
+* `MAP_POWERUP_HAMMER`: (_string_) // define the powerup needed to get the hammer
 
 ### Map ratio
 * `MAP_BRICK_TO_VOID_RATIO`: (_float_) The chance (0=never, 1=always) to change a `MAP_BRICK` into a `MAP_VOID` during the map initialization
@@ -178,4 +180,8 @@ A template with default values is available [here](https://github.com/Julien0085
 
 ### Directions
 
-* `VECTORS`: (_dict_) The direction along the vector internaly used. Please do not modify this option. The keys are "N" for North, "E" for "East", "S" for South, "W" for "West"
+* `VECTORS`: (_dict_) The internally used vectors of the following direction:
+  * `N`: North
+  * `E`: East
+  * `S`: South
+  * `W`: West
