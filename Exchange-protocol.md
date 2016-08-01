@@ -1,18 +1,18 @@
 # Exchange protocol
 
-* All messages **MUST** be encoded to JSON object
-* All messages **MUST** contain a key `cmd` with a value identifing the message structure
-* All messages **MUST** be sent after the websocket connection has been established
-* All messages keys **MUST** be in lower-case
+* Messages are JSON object
+* Messages contain a key `cmd` with a value identifing the message structure
+* Messages are be sent after the websocket connection has been established
+* Message keys are in lower-case
 
 ## `join_queue`
 
-The `join_queue` command is used by the client to join a specific game queue.
+Used by the client to join a specific game queue.
 
-* The `join_queue` command has the following structure:
-	* `queue`: (_string_) the queue the user wants join
+* Structure:
+	* `queue`: (_string_) the queue the user wants to join
 
-* The `queue` value must be one of the keys from the `GAMES` dictionnary in `/settings/server_settings.py`. (See [wiki](Server-settings#game-manager))
+* The `queue` value is one of the keys from the `GAMES` dictionnary in `/settings/server_settings.py`. (See [wiki](Server-settings#game-manager))
 
 Exemple:
 
@@ -23,12 +23,12 @@ Exemple:
 
 ## `event`
 
-The `event` command is used by the client to fire an event into a game.
+Used by the client to fire an event into a game.
 
-* The `event` command has the following structure:
-	* `event`: (_strint_) the function this event will call
-	* `kwargs`: (_object_) the mapping of named arguments used along the function call
-* The `event` must be one of the events given by `game.get_events()`, please refer to your game wiki to get those values ([Bomberman#event](https://github.com/Julien00859/Bomberman/wiki/Bomberman#event))
+* Structure:
+	* `event`: (_strint_) the function to call
+	* `kwargs`: (_object_) the mapping of named arguments used by function
+* The `event` value is one of the events given by `game.get_events()`, please refer to your game wiki to get those values ([Bomberman#event](https://github.com/Julien00859/Bomberman/wiki/Bomberman#event))
 * The `kwargs` value may be an empty object
 
 Exemple:
@@ -41,16 +41,16 @@ Exemple:
 
 ## `startup_status`
 
-The `startup_status` is used by the server to give information related to a game startup
+Used by the server to give information related to a game startup
 
-* The `startup_status` command has the following structure:
+* Structure:
 	* `startup_status`: (_object_) the mapping containing all informations related to a game startup
-* As the each game may give a different `startup_status` mapping there is no extra rules about it, please refer to your game wiki to get additionnal details ([Bomberman#startup_status](https://github.com/Julien00859/Bomberman/wiki/Bomberman#startup_status))
+* Please refer to your game wiki to get additionnal details ([Bomberman#startup_status](https://github.com/Julien00859/Bomberman/wiki/Bomberman#startup_status))
 
 ## `status`
 
-The `status` command is used by the server to give information related to a game tick
+Used by the server to give information related to a game tick
 
-* The `status` command has the following structure:
+* Structure:
 	* `status`: (_object_) the mapping containing all informations related to a game tick
-* As the each game may give differents `status` mapping there is no extra rules about it, please refer to your game wiki to get additionnal details ([Bomberman#status](https://github.com/Julien00859/Bomberman/wiki/Bomberman#status))
+* Please refer to your game wiki to get additionnal details ([Bomberman#status](https://github.com/Julien00859/Bomberman/wiki/Bomberman#status))
