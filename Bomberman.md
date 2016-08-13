@@ -50,7 +50,7 @@ Example:
       }
     }
 
-## [`status`](Exchange-protocol#status]
+## [`status`](Exchange-protocol#status)
 
 The `status` command is used by the server to give information related to a game tick. It only contains the value that were updated since the last tick
 
